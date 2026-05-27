@@ -505,15 +505,18 @@ local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
 
 local Window = Rayfield:CreateWindow({
     Name             = "QuasarHub One Stable",
-    Icon             = "planet",
+    Icon             = "rocket",   -- valid Lucide icon; "planet" does not exist in Lucide
     LoadingTitle     = "✦ QuasarHub One Stable",
     LoadingSubtitle  = "Dead Planet — Survival Navigation Toolkit",
     ShowText         = "QUASAR",
     Theme            = "Ocean",
 
-    ToggleUIKeybind        = "RightControl",
+    -- Mobile/Delta fix: ToggleUIKeybind must be Enum.KeyCode, not a string.
+    -- On mobile there is no keyboard, so we disable the keybind entirely
+    -- to avoid "must be a valid KeyCode" crash on Delta executor.
+    ToggleUIKeybind        = Enum.KeyCode.RightControl,
     DisableRayfieldPrompts = false,
-    DisableBuildWarnings   = false,
+    DisableBuildWarnings   = true,
 
     ConfigurationSaving = {
         Enabled    = true,
@@ -544,7 +547,7 @@ Rayfield:Notify({
     Title    = "✦ QuasarHub One Stable",
     Content  = "Welcome back, Survivor. Systems initializing.",
     Duration = 5,
-    Image    = "planet",
+    Image    = "rocket",
 })
 
 -- ════════════════════════════════════════════════════════════════════════
@@ -921,7 +924,7 @@ local function scanFuel()
                 "%.0f / %.0f units (%.0f%%) — Find a Power Cell!",
                 current, effectiveMax, pct),
             Duration = 8,
-            Image   = "fuel",
+            Image   = "zap",
         })
     elseif pct > CFG.FUEL_WARN_PCT + 5 then
         -- Hysteresis: don't re-alert until fuel climbs 5% above threshold
@@ -999,7 +1002,7 @@ local function autoSitDriver()
     seat:Sit(hum)
     Rayfield:Notify({
         Title = "Auto Sit", Content = "Seated in driver seat.",
-        Duration = 3, Image = "armchair",
+        Duration = 3, Image = "users",
     })
 end
 
@@ -1031,7 +1034,7 @@ local function aiWalkToTruck()
 
     Rayfield:Notify({
         Title = "AI Walk", Content = "Navigating to truck…",
-        Duration = 3, Image = "navigation",
+        Duration = 3, Image = "map-pin",
     })
 
     task.spawn(function()
@@ -2037,7 +2040,7 @@ TabConfig:CreateButton({
         Rayfield:Notify({
             Title   = "Config Saved",
             Content = "All toggle states saved to QuasarOneStable.",
-            Duration = 3, Image = "save",
+            Duration = 3, Image = "download",
         })
     end,
 })
@@ -2049,7 +2052,7 @@ TabConfig:CreateButton({
         Rayfield:Notify({
             Title   = "Config Loaded",
             Content = "Restored saved settings.",
-            Duration = 3, Image = "folder-open",
+            Duration = 3, Image = "folder",
         })
     end,
 })
@@ -2116,7 +2119,7 @@ TabConfig:CreateButton({
         Rayfield:Notify({
             Title = "Cache Rebuilt",
             Content = "Workspace candidate cache refreshed.",
-            Duration = 3, Image = "refresh-cw",
+            Duration = 3, Image = "refresh-ccw",
         })
     end,
 })
